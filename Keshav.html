@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keshav | PC Building & Software Solutions</title>
+  <meta name="description" content="Professional PC building, custom setups, software installation, troubleshooting, and digital solutions." />
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #0f1b2e;
+      --panel-2: #15253d;
+      --text: #f4f7fb;
+      --muted: #9cb0c9;
+      --accent: #4dd0ff;
+      --accent-2: #6d7cff;
+      --border: rgba(255,255,255,0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #111d31 60%, #1b2a42);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 17, 31, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 5.5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      margin: 0 0 1rem;
+    }
+
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 640px; }
+
+    .hero-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      box-shadow: 0 10px 30px rgba(77, 208, 255, 0.25);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.3rem;
+    }
+
+    .stat {
+      padding: 1rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      text-align: center;
+    }
+
+    .stat strong { display: block; font-size: 1.2rem; }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+
+    section { padding: 2rem 0 3rem; }
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service, .about-card, .contact-card {
+      padding: 1.2rem;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+    }
+
+    .service h3, .about-card h3, .contact-card h3 { margin-top: 0; }
+    .service ul, .contact-card ul { padding-left: 1.1rem; color: var(--muted); }
+
+    .contact-card .contact-list { list-style: none; padding: 0; }
+    .contact-list li { margin-bottom: 0.5rem; }
+
+    footer {
+      padding: 1.2rem 0 2rem;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 760px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      nav { flex-direction: column; gap: 0.75rem; }
+      .hero { padding-top: 3.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#home">Keshav Tech</a>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="container hero">
+      <div>
+        <p style="text-transform:uppercase; letter-spacing:0.25em; color:#79dfff; font-weight:700;">PC Building • Software Solutions • Tech Support</p>
+        <h1>Build powerful systems and solve real-world tech problems.</h1>
+        <p>I create custom PC builds, optimize software setups, and deliver practical digital solutions for students, professionals, and growing businesses.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Get Started</a>
+          <a class="btn btn-secondary" href="#services">Explore Services</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>Custom PCs</strong><span>Gaming, editing, office</span></div>
+          <div class="stat"><strong>Software Help</strong><span>Install, fix, upgrade</span></div>
+          <div class="stat"><strong>Fast Support</strong><span>Reliable and simple</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>What I offer</h3>
+        <ul>
+          <li>Custom PC builds for work, gaming, and content creation</li>
+          <li>Software installation, troubleshooting, and updates</li>
+          <li>System optimization and performance tuning</li>
+          <li>Website and digital solution support for personal brands</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" class="container">
+      <h2 class="section-title">Services</h2>
+      <div class="grid">
+        <article class="service">
+          <h3>PC Building</h3>
+          <p>Build high-performance desktops tailored to your budget, whether you need a gaming rig, office workstation, or content creator setup.</p>
+          <ul>
+            <li>Component selection</li>
+            <li>Assembly and cable management</li>
+            <li>Driver and BIOS setup</li>
+          </ul>
+        </article>
+
+        <article class="service">
+          <h3>Software Solutions</h3>
+          <p>Install and configure the software you need, from productivity tools to development environments and business apps.</p>
+          <ul>
+            <li>Operating system setup</li>
+            <li>Application installation</li>
+            <li>Virus cleanup and troubleshooting</li>
+          </ul>
+        </article>
+
+        <article class="service">
+          <h3>Maintenance & Support</h3>
+          <p>Keep your system fast and stable with updates, cleanup, backups, and practical tech guidance.</p>
+          <ul>
+            <li>Performance optimization</li>
+            <li>Hardware diagnostics</li>
+            <li>Remote support guidance</li>
+          </ul>
+        </article>
+
+        <article class="service">
+          <h3>Digital Help</h3>
+          <p>Need a simple online presence or a professional tech setup? I can help with basic website and digital service support.</p>
+          <ul>
+            <li>Static website setup</li>
+            <li>Online portfolio support</li>
+            <li>Tech consultation</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-card">
+        <h3>Personal, dependable, and focused on results</h3>
+        <p>I’m passionate about building reliable systems and helping people make the most of technology. My goal is to provide practical, affordable, and easy-to-understand solutions for everyday tech needs.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-card">
+        <h3>Let’s build something great</h3>
+        <ul class="contact-list">
+          <li>Email: keshavtech@example.com</li>
+          <li>Phone: +91 98765 43210</li>
+          <li>Location: India</li>
+        </ul>
+        <p>Reach out for PC builds, software support, or custom tech guidance.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Keshav Tech. All rights reserved.</div>
+  </footer>
+</body>
+</html>
